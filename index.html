@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mohan Anand Putrevu</title>
+<meta name="claude:search" content="Personal academic website of a security researcher: about, research themes, publications, patents, teaching and training, service and contact. A clean serif page with a sidebar profile and a research-interest word cloud, like a typical university faculty homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -226,6 +227,32 @@
   }
   .chip em { font-style: normal; color: var(--muted); margin-left: 6px; font-size: 11.5px; }
 
+  /* ---- Research interest word cloud ---- */
+  .cloud {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+    gap: 6px 22px; padding: 18px 8px; margin: 0 0 14px;
+    background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 4px;
+    font-family: var(--serif); line-height: 1.25;
+  }
+  .cloud .w { white-space: nowrap; }
+  .cloud .w1 { font-size: 14px; }
+  .cloud .w2 { font-size: 17px; }
+  .cloud .w3 { font-size: 21px; }
+  .cloud .w4 { font-size: 27px; font-weight: 500; }
+  .cloud .w5 { font-size: 34px; font-weight: 600; }
+  .cloud .c-i { color: var(--ink); }
+  .cloud .c-a { color: var(--accent); }
+  .cloud .c-l { color: var(--link); }
+  .cloud .c-m { color: var(--muted); }
+
+  /* ---- Experience ---- */
+  .exp { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .exp li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--rule); color: var(--ink-2); }
+  .exp li:last-child { border-bottom: none; }
+  .exp .d { color: var(--muted); font-size: 13px; }
+  .exp .role { color: var(--ink); font-weight: 500; }
+  @media (max-width: 860px) { .exp li { grid-template-columns: 1fr; gap: 2px; } }
+
   /* ---- Pages ---- */
   .page { display: none; }
   .page.active { display: block; }
@@ -268,6 +295,37 @@
     .trow { grid-template-columns: 100px 1fr; }
     .trow .term { grid-column: 2; text-align: left; }
   }
+
+  /* research page */
+  .rjump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .rjump button { font: 500 13px var(--sans); color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .rjump button:hover { color: var(--accent); border-color: var(--accent); }
+  .rjump svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rsec { margin: 38px 0 0; scroll-margin-top: 70px; }
+  .rhead { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+  .rhead .ic { width: 40px; height: 40px; border-radius: 10px; background: color-mix(in oklab, var(--accent) 10%, var(--bg)); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
+  .rhead .ic svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rhead h2 { margin: 0; border: 0; padding: 0; }
+  .rsec .lab { font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+  .rsec p { max-width: 780px; margin: 0 0 6px; }
+  .rsec ul.outs { margin: 0; padding-left: 20px; max-width: 780px; color: var(--ink-2); }
+  .rsec ul.outs li { margin: 3px 0; }
+  .rpapers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .rpapers li { padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; display: grid; grid-template-columns: 1fr auto; gap: 14px; }
+  .rpapers strong { font-weight: 600; color: var(--ink); }
+  .rpapers a { color: var(--ink-2); }
+  .rpapers a:hover { color: var(--link); }
+  .rpapers .v { font-family: var(--sans); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .rnext { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+  .rnext li { font: 500 13px var(--sans); border: 1px dashed var(--accent); color: var(--accent); border-radius: 999px; padding: 5px 13px; }
+  .reports { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 8px; max-width: 900px; }
+  .report { display: flex; gap: 14px; align-items: flex-start; }
+  .report img { width: 96px; height: auto; border-radius: 4px; border: 1px solid var(--rule); flex-shrink: 0; }
+  .report strong { display: block; font-size: 15px; line-height: 1.35; color: var(--ink); margin-bottom: 4px; }
+  .report span { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .ongoing { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 9px; }
+  .pub-item.flash { background: color-mix(in oklab, var(--accent) 12%, transparent); transition: background .4s; }
+  @media (max-width: 640px) { .rpapers li { grid-template-columns: 1fr; gap: 2px; } .rpapers .v { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -279,6 +337,7 @@
     <nav>
       <ul class="topnav">
         <li><a href="#about" data-page="about" class="active">About</a></li>
+        <li><a href="#research" data-page="research">Research</a></li>
         <li><a href="#publications" data-page="publications">Publications</a></li>
         <li><a href="#teaching" data-page="teaching">Teaching</a></li>
         <li><a href="#service" data-page="service">Service</a></li>
@@ -291,7 +350,7 @@
 <div class="wrap">
   <!-- Sidebar -->
   <aside class="side">
-    <div class="avatar"><img src="profile.jpg" alt="Mohan Anand Putrevu" onerror="this.replaceWith(document.createTextNode('[ portrait ]'))"/></div>
+    <div class="avatar"><img src="images/profile.jpg" alt="Mohan Anand Putrevu" onerror="this.replaceWith(document.createTextNode('[ portrait ]'))"/></div>
     <h1>Mohan Anand Putrevu</h1>
     <p class="role">Research Scientist<br/>IIIT Hyderabad</p>
     <ul>
@@ -345,70 +404,182 @@
       <p>
         My broader research interests include malware analysis, intrusion detection, deception
         based defences against advanced persistent threats, the misuse of living off the land
-        binaries (LOLBins), detection of algorithmically generated domains, and the application
-        of these techniques to IoT and edge environments.
+        binaries (LOLBins), detection of algorithmically generated domains, Android malware,
+        YARA rules, the evaluation of large language models on security tasks, and
+        federated learning for malware analysis.
       </p>
 
       <h2>Research Interests</h2>
-      <ul class="plain">
-        <li><strong>Systems Security</strong> — malware analysis &amp; detection, ransomware, advanced persistent threats (APT), threat modeling, YARA rules</li>
-        <li><strong>Network Security</strong></li>
-        <li><strong>IoT Security</strong></li>
-        <li><strong>Applied machine learning for security</strong></li>
+      <div class="cloud" aria-label="Research interests">
+        <span class="w w5 c-a">Ransomware Detection</span>
+        <span class="w w4 c-l">Federated Learning for Malware Analysis</span>
+        <span class="w w5 c-i">Malware Analysis</span>
+        <span class="w w4 c-i">LLMs in Security</span>
+        <span class="w w4 c-a">LOLBin Misuse</span>
+        <span class="w w3 c-a">YARA Rules</span>
+        <span class="w w4 c-l">Android Malware</span>
+        <span class="w w3 c-m">Advanced Persistent Threats</span>
+        <span class="w w3 c-i">Endpoint Security</span>
+        <span class="w w2 c-l">Deception Defences</span>
+        <span class="w w3 c-l">Intrusion Detection</span>
+        <span class="w w2 c-m">Hardware Performance Counters</span>
+        <span class="w w2 c-a">Behavioural Detection</span>
+        <span class="w w2 c-i">File Traps</span>
+        <span class="w w1 c-a">Threat Intelligence</span>
+        <span class="w w1 c-m">Threat Modeling</span>
+        <span class="w w1 c-l">DGA Detection</span>
+        <span class="w w1 c-i">Linux and Windows Security</span>
+      </div>
+
+      <h2>Experience</h2>
+      <ul class="exp">
+        <li>
+          <span class="d">Oct 2025 – present</span>
+          <span><span class="role">Research Scientist</span><br/>IIIT Hyderabad, Hyderabad</span>
+        </li>
+        <li>
+          <span class="d">Aug 2023 – Dec 2023</span>
+          <span><span class="role">Visiting Faculty</span><br/>UP State Institute of Forensic Sciences, Lucknow<br/>Course: CTPGDCS SI P1, Essentials of Cyber Security and Cyber Warfare</span>
+        </li>
+        <li>
+          <span class="d">Jan 2019 – Jan 2020</span>
+          <span><span class="role">Research Intern</span><br/>DELL‑RSA, Bengaluru<br/>Worked on the RSA NetWitness platform, a threat detection and response platform.</span>
+        </li>
       </ul>
 
       <h2>News</h2>
       <ul class="news">
         <li>
-          <span class="d">Apr 2026</span>
-          <span><span class="tag">new role</span>Joined <strong>IIIT Hyderabad</strong> as a Research Scientist.</span>
+          <span class="d">Recent</span>
+          <span><span class="tag">patent</span>Filed an Indian patent application on <strong>LOLBOX</strong>.</span>
+        </li>
+        <li>
+          <span class="d">Nov 2026</span>
+          <span><span class="tag">teaching</span>Instructor at the <strong>Malware Analysis Bootcamp</strong> (ISEA Phase III and Center for Cryptography and Cybersecurity), <strong>IIT Hyderabad</strong>, 23–28 November 2026.</span>
+        </li>
+        <li>
+          <span class="d">Jul 2026</span>
+          <span><span class="tag">paper</span>Paper accepted at <strong>ACM Digital Threats: Research and Practice (DTRAP)</strong>: <em>A Comprehensive Analysis of Machine Learning‑Based File Trap Selection Methods to Detect Crypto Ransomware</em>.</span>
+        </li>
+        <li>
+          <span class="d">Dec 2025</span>
+          <span><span class="tag">talk</span>Resource person and speaker at the <strong>ICAN Faculty Development Program on Malware Analysis &amp; Intrusion Detection</strong>, hosted by CyberManthan, IIIT Hyderabad, 26–31 December 2025.</span>
         </li>
         <li>
           <span class="d">Dec 2025</span>
           <span><span class="tag">phd</span>Completed my Ph.D. in Computer Science &amp; Engineering at <strong>IIT Kanpur</strong>.</span>
         </li>
         <li>
+          <span class="d">Oct 2025</span>
+          <span><span class="tag">new role</span>Joined <strong>IIIT Hyderabad</strong> as a Research Scientist, after submitting my Ph.D. thesis.</span>
+        </li>
+        <li>
           <span class="d">May 2025</span>
-          <span><span class="tag">talk</span>Attended the <strong>ICSE 2025</strong> conference at Ottawa and presented <strong>RANDART</strong> — a tool to detect and contain ransomware activity on Windows endpoints.</span>
+          <span><span class="tag">talk</span>Presented <strong>RANDART</strong>, a tool to detect and contain ransomware activity on Windows endpoints, at the EnCyCriS workshop co‑located with <strong>ICSE 2025</strong>, Ottawa.</span>
         </li>
       </ul>
+    </section>
+
+    <!-- RESEARCH -->
+    <section class="page" id="page-research">
+      <h1 class="page-title">Research</h1>
+      <p class="page-sub">Behavioural defences against malware on endpoints, and the use of learning methods for security. Papers are listed on the <a href="#publications" data-page="publications">Publications</a> page.</p>
+      <div class="rjump">
+        <button type="button" onclick="document.getElementById('r-ransom').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Ransomware defence</button>
+        <button type="button" onclick="document.getElementById('r-lolbin').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Trusted-binary abuse</button>
+        <button type="button" onclick="document.getElementById('r-deception').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>Deception and threat intelligence</button>
+        <button type="button" onclick="document.getElementById('r-fl').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.5 6.5l3.5 2.8M17.5 6.5L14 9.3M12 13.5V18"/></svg>Federated learning for security</button>
+        <button type="button" onclick="document.getElementById('r-llm').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><path d="M9.5 14.5v-5l2.5 3 2.5-3v5"/></svg>LLMs for security</button>
+      </div>
+      <section class="rsec" id="r-ransom">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>Ransomware defence</h2></div>
+        <p>Ransomware can start encrypting files within seconds, so late detection means lost data. We detect ransomware early on Windows and Linux endpoints, stop it before it damages significant data, and do so without disrupting legitimate user activity.</p>
+      </section>
+      <section class="rsec" id="r-lolbin">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></span><h2>Trusted-binary abuse</h2></div>
+        <p>Attackers misuse legitimate, signed operating system tools to carry out attacks and avoid detection. We study how widely and in what ways these tools are abused, distinguish malicious use from legitimate use, and contain the abuse without disrupting normal system operation.</p>
+      </section>
+      <section class="rsec" id="r-deception">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><h2>Deception and threat intelligence</h2></div>
+        <p>Advanced persistent threat groups evade ordinary defences. We trap them with realistic, adaptive decoys, observe malicious activity in darknet and network traffic, and turn these observations into intelligence for defenders.</p>
+      </section>
+      <section class="rsec" id="r-fl">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="11" r="2.5"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.5 6.5l3.5 2.8M17.5 6.5L14 9.3M12 13.5V18"/></svg></span><h2>Federated learning for security</h2> <span class="ongoing">Ongoing</span></div>
+        <p>Security data is spread across organisations and rarely shared. We learn jointly from malware and threat data held by different organisations, to improve malware analysis and threat intelligence.</p>
+      </section>
+      <section class="rsec" id="r-llm">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><path d="M9.5 14.5v-5l2.5 3 2.5-3v5"/></svg></span><h2>LLMs for security</h2> <span class="ongoing">Ongoing</span></div>
+        <p>Large language models are changing both defence and attack. We apply them to Android malware analysis and detection rule generation, evaluate them on security tasks, and study how attackers can misuse them.</p>
+      </section>
+      <section class="rsec" id="r-proj">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><h2>Cybersecurity policy studies</h2></div>
+        <p>Policy reports on cyber threats to India, prepared for the Indian Cyber Crime Coordination Centre (I4C), Ministry of Home Affairs.</p>
+        <div class="reports">
+          <div class="report">
+            <img src="images/report-attacks.webp" alt="Cover of the report on cyber attacks on Indian cyber space" loading="lazy">
+            <div><strong>Analytical Study on Cyber Attacks on Indian Cyber Space: Policy Recommendations</strong>
+            <span>A study of the major national and international cyber offensives, their future outlook, and a policy approach for a secure Indian cyberspace.</span></div>
+          </div>
+          <div class="report">
+            <img src="images/report-future-crimes.webp" alt="Cover of the report on future cyber crimes on Indian cyber space" loading="lazy">
+            <div><strong>Analytical Study on Future Cyber Crimes on Indian Cyber Space: Policy Interventions</strong>
+            <span>A study of the challenges that cyberspace poses and the policy interventions needed to prevent cybercrime.</span></div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- PUBLICATIONS -->
     <section class="page" id="page-publications">
       <h1 class="page-title">Publications</h1>
-      <p class="page-sub">Peer‑reviewed journal, conference, and book‑chapter publications. An up‑to‑date list is also available on <a href="https://scholar.google.com/citations?user=3YZVhkkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <p class="page-sub">Journal papers, selected conference papers, a preprint and a book chapter. The complete list is on <a href="https://scholar.google.com/citations?user=3YZVhkkAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
       <h2>Journals</h2>
-      <ol class="pubs" start="1">
-        <li class="pub-item">
+      <ol class="pubs">
+        <li class="pub-item" id="pub-fts">
           <div class="num">1.</div>
           <div>
+            <span class="t">A Comprehensive Analysis of Machine Learning‑Based File Trap Selection Methods to Detect Crypto Ransomware.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Sandeep K. Shukla.</div>
+            <div class="venue">ACM Digital Threats: Research and Practice (DTRAP), 7(3), 1–26, 2026. <strong>[SCImago Q1, 2025]</strong></div>
+          </div>
+        </li>
+        <li class="pub-item" id="pub-larm">
+          <div class="num">2.</div>
+          <div>
             <span class="t">LARM: Linux Anti Ransomware Monitor.</span>
-            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
-            <div class="venue">Computers &amp; Security, Elsevier, 2025. <strong>[Q1]</strong></div>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Sandeep K. Shukla.</div>
+            <div class="venue">Computers &amp; Security, Elsevier, 104700, 2025. <strong>[SCImago Q1, 2025]</strong></div>
             <div class="links">
               <a href="https://doi.org/10.1016/j.cose.2025.104700" target="_blank" rel="noopener">DOI</a>
             </div>
           </div>
         </li>
-        <li class="pub-item">
-          <div class="num">2.</div>
+        <li class="pub-item" id="pub-adapt">
+          <div class="num">3.</div>
           <div>
             <span class="t">ADAPT: Adaptive Camouflage Based Deception Orchestration For Trapping Advanced Persistent Threats.</span>
-            <div class="authors">Venkata Sai Charan Putrevu, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla.</div>
-            <div class="venue">ACM Digital Threats: Research and Practice (DTRAP), 2024. <strong>[Q1]</strong></div>
+            <div class="authors">Venkata Sai Charan Putrevu, S. Mukhopadhyay, S. Manna, N. Rani, A. Vaid, Hrushikesh Chunduri, et al., including <span class="me">Mohan Anand Putrevu</span>.</div>
+            <div class="venue">ACM Digital Threats: Research and Practice (DTRAP), 5(3), 1–35, 2024. <strong>[SCImago Q1, 2025]</strong></div>
             <div class="links">
               <a href="https://doi.org/10.1145/3688810" target="_blank" rel="noopener">DOI</a>
             </div>
           </div>
         </li>
-        <li class="pub-item">
-          <div class="num">3.</div>
+        <li class="pub-item" id="pub-dkaas">
+          <div class="num">4.</div>
+          <div>
+            <span class="t">DKaaS: DARK‑KERNEL as a Service for Active Cyber Threat Intelligence.</span>
+            <div class="authors">Venkata Sai Charan Putrevu, G. Ratnakaram, Hrushikesh Chunduri, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla.</div>
+            <div class="venue">Computers &amp; Security, Elsevier, 132, 103329, 2023. <strong>[SCImago Q1, 2025]</strong></div>
+          </div>
+        </li>
+        <li class="pub-item" id="pub-hiper">
+          <div class="num">5.</div>
           <div>
             <span class="t">HiPeR — Early Detection of a Ransomware Attack using Hardware Performance Counters.</span>
-            <div class="authors"><span class="me">P. Mohan Anand</span>, P.V. Sai Charan, Sandeep K. Shukla.</div>
-            <div class="venue">ACM Digital Threats: Research and Practice (DTRAP), 2023. <strong>[Q1]</strong></div>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
+            <div class="venue">ACM Digital Threats: Research and Practice (DTRAP), 4(3), 1–24, 2023. <strong>[SCImago Q1, 2025]</strong></div>
             <div class="links">
               <a href="https://dl.acm.org/doi/pdf/10.1145/3608484" target="_blank" rel="noopener">PDF</a>
               <a href="https://doi.org/10.1145/3608484" target="_blank" rel="noopener">DOI</a>
@@ -417,34 +588,34 @@
         </li>
       </ol>
 
-      <h2>Conferences</h2>
-      <ol class="pubs" start="4">
-        <li class="pub-item">
-          <div class="num">4.</div>
-          <div>
-            <span class="t">RANDART: A Hybrid Approach Leveraging File Traps and Registry Monitoring to Thwart Crypto Ransomware on Windows Endpoints.</span>
-            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
-            <div class="venue">IEEE/ACM International Conference on Software Engineering (ICSE), Ottawa, Canada, 2025.</div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <div class="num">5.</div>
-          <div>
-            <span class="t">Trusted Yet Disguised: Analysing the Subversive Role of LOLBins in Contemporary Cyber Threats.</span>
-            <div class="authors">Hrushikesh Chunduri, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla.</div>
-            <div class="venue">20th International Conference on Information Systems Security (ICISS), Springer LNCS, 2024.</div>
-          </div>
-        </li>
-        <li class="pub-item">
+      <h2>Selected Conference and Workshop Papers</h2>
+      <ol class="pubs">
+        <li class="pub-item" id="pub-randart">
           <div class="num">6.</div>
           <div>
-            <span class="t">RTR-Shield: Early Detection of Ransomware using Registry and Trap Files.</span>
-            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
-            <div class="venue">Information Security Practice and Experience (ISPEC), Springer LNCS, 2023.</div>
+            <span class="t">RANDART: A Hybrid Approach Leveraging File Traps and Registry Monitoring to Thwart Crypto Ransomware on Windows Endpoints.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Sandeep K. Shukla.</div>
+            <div class="venue">IEEE/ACM 6th International Workshop on Engineering and Cybersecurity of Critical Systems (EnCyCriS), co‑located with ICSE 2025, Ottawa, Canada.</div>
           </div>
         </li>
-        <li class="pub-item">
+        <li class="pub-item" id="pub-lolbin">
           <div class="num">7.</div>
+          <div>
+            <span class="t">Trusted Yet Disguised: Analysing the Subversive Role of LOLBins in Contemporary Cyber Threats.</span>
+            <div class="authors">Hrushikesh Chunduri, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla, Venkata Sai Charan Putrevu.</div>
+            <div class="venue">IEEE International Conference on Big Data (BigData), pp. 2596–2605, 2024.</div>
+          </div>
+        </li>
+        <li class="pub-item" id="pub-rtr">
+          <div class="num">8.</div>
+          <div>
+            <span class="t">RTR‑Shield: Early Detection of Ransomware using Registry and Trap Files.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Sandeep K. Shukla.</div>
+            <div class="venue">International Conference on Information Security Practice and Experience (ISPEC), Springer LNCS, 2023.</div>
+          </div>
+        </li>
+        <li class="pub-item" id="pub-acsw">
+          <div class="num">9.</div>
           <div>
             <span class="t">Early Detection of Ransomware Activity based on Hardware Performance Counters.</span>
             <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
@@ -455,10 +626,10 @@
           </div>
         </li>
         <li class="pub-item">
-          <div class="num">8.</div>
+          <div class="num">10.</div>
           <div>
-            <span class="t">A comprehensive API call analysis for detecting Windows‑based ransomware.</span>
-            <div class="authors"><span class="me">P. Mohan Anand</span>, P.V. Sai Charan, Sandeep K. Shukla.</div>
+            <span class="t">A Comprehensive API Call Analysis for Detecting Windows‑based Ransomware.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Sandeep K. Shukla.</div>
             <div class="venue">IEEE International Conference on Cyber Security and Resilience (CSR), 2022.</div>
             <div class="links">
               <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9850320" target="_blank" rel="noopener">PDF</a>
@@ -466,41 +637,70 @@
             </div>
           </div>
         </li>
-        <li class="pub-item">
-          <div class="num">9.</div>
+      </ol>
+
+      <h2>Preprints</h2>
+      <ol class="pubs">
+        <li class="pub-item" id="pub-llm">
+          <div class="num">11.</div>
           <div>
-            <span class="t">DOTMUG: a threat model for target‑specific APT attacks — misusing Google Teachable Machine.</span>
-            <div class="authors">P.V. Sai Charan et al. (with <span class="me">P. Mohan Anand</span>).</div>
-            <div class="venue">10th International Symposium on Digital Forensics and Security (ISDFS), IEEE, 2022.</div>
+            <span class="t">From Text to MITRE Techniques: Exploring the Malicious Use of Large Language Models for Generating Cyber Attack Payloads.</span>
+            <div class="authors">Venkata Sai Charan Putrevu, Hrushikesh Chunduri, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla.</div>
+            <div class="venue">arXiv:2305.15336, 2023.</div>
             <div class="links">
-              <a href="https://www.researchgate.net/profile/Venkata-Sai-Charan-Putrevu/publication/361579387_DOTMUG_A_Threat_Model_for_Target_Specific_APT_Attacks-Misusing_Google_Teachable_Machine/links/62df90574246456b55e7485a/DOTMUG-A-Threat-Model-for-Target-Specific-APT-Attacks-Misusing-Google-Teachable-Machine.pdf" target="_blank" rel="noopener">PDF</a>
-            </div>
-          </div>
-        </li>
-        <li class="pub-item">
-          <div class="num">10.</div>
-          <div>
-            <span class="t">Detecting word‑based DGA domains using ensemble models.</span>
-            <div class="authors">P.V. Sai Charan, Sandeep K. Shukla, <span class="me">P. Mohan Anand</span>.</div>
-            <div class="venue">Cryptology and Network Security (CANS), Springer LNCS, Vienna, Austria, 2020.</div>
-            <div class="links">
-              <a href="https://www.researchgate.net/profile/Venkata-Sai-Charan-Putrevu/publication/347475208_Detecting_Word_Based_DGA_Domains_Using_Ensemble_Models/links/6012823a45851517ef1f3b5a/Detecting-Word-Based-DGA-Domains-Using-Ensemble-Models.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/2305.15336" target="_blank" rel="noopener">arXiv</a>
             </div>
           </div>
         </li>
       </ol>
 
       <h2>Book Chapters</h2>
-      <ol class="pubs" start="11">
+      <ol class="pubs">
         <li class="pub-item">
-          <div class="num">11.</div>
+          <div class="num">12.</div>
           <div>
-            <span class="t">DMAPT: Study of data mining and machine learning techniques in advanced persistent threat attribution and detection.</span>
-            <div class="authors">P.V. Sai Charan, <span class="me">P. Mohan Anand</span>, Sandeep K. Shukla.</div>
-            <div class="venue">In: Data Mining — Concepts and Applications, IntechOpen, 2021.</div>
+            <span class="t">DMAPT: Study of Data Mining and Machine Learning Techniques in Advanced Persistent Threat Attribution and Detection.</span>
+            <div class="authors">Venkata Sai Charan Putrevu, <span class="me">Mohan Anand Putrevu</span>, Sandeep K. Shukla.</div>
+            <div class="venue">In: Data Mining — Concepts and Applications, IntechOpen, p. 63, 2022.</div>
             <div class="links">
               <a href="https://www.intechopen.com/chapters/77974" target="_blank" rel="noopener">PDF</a>
             </div>
+          </div>
+        </li>
+      </ol>
+
+      <h2 id="pub-patents">Patents</h2>
+      <ol class="pubs">
+        <li class="pub-item">
+          <div class="num">1.</div>
+          <div>
+            <span class="t">System and Method for Kernel‑Level Active Darknet Monitoring in a Communication Network.</span>
+            <div class="authors">Venkata Sai Charan Putrevu, Gowtham R., Sandeep K. Shukla, <span class="me">Mohan Anand Putrevu</span>, Hrushikesh Chunduri.</div>
+            <div class="venue">Indian Patent No. 506825 (<strong>granted</strong> 5 Feb 2024; Application 202314036144). US Patent Application No. 18/322,626.</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="num">2.</div>
+          <div>
+            <span class="t">System and Method for Adaptive Masking‑Based Deception Orchestration.</span>
+            <div class="authors">Venkata Sai Charan Putrevu, Subhasis Mukhopadhyay, Subhajit Manna, Nanda Rani, Ansh Vaid, Hrushikesh Chunduri, <span class="me">Mohan Anand Putrevu</span>, Sandeep Kumar Shukla.</div>
+            <div class="venue">Indian Patent No. 568958 (<strong>granted</strong> 22 Jul 2025; Application 202411006680). US Provisional Application No. 63/627,859; US publication 2025/0254196.</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="num">3.</div>
+          <div>
+            <span class="t">System for Early Detection and Termination of Ransomware and Method Thereof.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Sandeep K. Shukla.</div>
+            <div class="venue">Indian Patent No. 568869 (<strong>granted</strong> 21 Jul 2025; Application 202311051892). US Provisional Application No. 63/517,119; US Application No. 18/655,498 (publication 2025/0045385).</div>
+          </div>
+        </li>
+        <li class="pub-item">
+          <div class="num">4.</div>
+          <div>
+            <span class="t">LOLBOX.</span>
+            <div class="authors"><span class="me">Mohan Anand Putrevu</span>, Venkata Sai Charan Putrevu, Hrushikesh Chunduri, Rohit Negi, Pavan Kumar Ponnaganti, Sandeep K. Shukla.</div>
+            <div class="venue">Indian patent application, filed.</div>
           </div>
         </li>
       </ol>
@@ -508,8 +708,22 @@
 
     <!-- TEACHING -->
     <section class="page" id="page-teaching">
-      <h1 class="page-title">Teaching</h1>
-      <p class="page-sub">Teaching assistantships and tutorships at IIT Kanpur.</p>
+      <h1 class="page-title">Teaching &amp; Training</h1>
+      <p class="page-sub">Faculty development and training programs, and teaching assistantships and tutorships at IIT Kanpur.</p>
+
+      <h2>Faculty Development and Training Programs</h2>
+      <div class="table-like">
+        <div class="trow">
+          <span class="code">Bootcamp</span>
+          <span class="title">Malware Analysis: From Malware Fundamentals to Practical Static and Dynamic Analysis. Instructor. ISEA Phase III and Center for Cryptography and Cybersecurity, IIT Hyderabad.</span>
+          <span class="term">23–28 Nov 2026</span>
+        </div>
+        <div class="trow">
+          <span class="code">ICAN FDP</span>
+          <span class="title">Faculty Development Program on Malware Analysis &amp; Intrusion Detection. Resource person and speaker. Hosted by CyberManthan, IIIT Hyderabad; organized with IIT Kanpur, IIT Bombay, IIT Madras, IIT Hyderabad, IIIT Delhi, IIIT Allahabad and ITEL Foundation.</span>
+          <span class="term">26–31 Dec 2025</span>
+        </div>
+      </div>
 
       <h2>Teaching Assistant</h2>
       <div class="table-like">
@@ -554,19 +768,22 @@
     <section class="page" id="page-service">
       <h1 class="page-title">Professional Service</h1>
       <p class="page-sub">Peer review for journals and conferences in security and machine learning.</p>
-
-      <h2>Journal Reviewer</h2>
-      <div class="chips">
-        <span class="chip">ACM Computing Surveys <em>(CSUR)</em></span>
-        <span class="chip">IEEE Transactions on Dependable &amp; Secure Computing <em>(TDSC)</em></span>
-        <span class="chip">Computers &amp; Security <em>(Elsevier, COSE)</em></span>
-      </div>
-
-      <h2>Conference Sub‑Reviewer</h2>
-      <div class="chips">
-        <span class="chip">ICISS 2023</span>
-        <span class="chip">CSCML 2023</span>
-      </div>
+      <section class="rsec">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><h2>Journal reviewer</h2></div>
+        <ul class="rpapers">
+          <li><span><strong>ACM Computing Surveys</strong> · CSUR</span><span class="v">ACM</span></li>
+          <li><span><strong>IEEE Transactions on Dependable and Secure Computing</strong> · TDSC</span><span class="v">IEEE</span></li>
+          <li><span><strong>Computers &amp; Security</strong> · COSE</span><span class="v">Elsevier</span></li>
+        </ul>
+      </section>
+      <section class="rsec">
+        <div class="rhead"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.3 4.5 2.6 4.5 5.3"/></svg></span><h2>Conference sub-reviewer</h2></div>
+        <ul class="rpapers">
+          <li><span><strong>International Conference on Information Systems Security</strong> · ICISS</span><span class="v">2023</span></li>
+          <li><span><strong>International Symposium on Cyber Security, Cryptology, and Machine Learning</strong> · CSCML</span><span class="v">2023</span></li>
+        </ul>
+      </section>
+    </section>
     </section>
 
     <!-- CONTACT -->
@@ -656,7 +873,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   document.querySelectorAll('[data-page]').forEach(a => {
-    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); });
+    a.addEventListener('click', e => { e.preventDefault(); showPage(a.dataset.page); if (a.dataset.target) { const t = document.getElementById(a.dataset.target); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 2200); } } });
   });
   // Initial route
   const initial = (location.hash || '#about').slice(1);
